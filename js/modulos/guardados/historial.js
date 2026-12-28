@@ -43,16 +43,49 @@ const fh = t =>
     minute: '2-digit',
   });
 
-/* Agrega una versión. Se conservan las 40 más recientes */
-function guardar(n) {
+/* Agrega una versión. Se conservan las 40 más recientes que guardó la persona y, aparte,
+   las 40 más recientes que guardó OMNIA sola (auto), para que unas no borren a las otras */
+function guardar(n, auto) {
   H.unshift({
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
     n: n || S.p.n || 'Proyecto sin nombre',
     t: Date.now(),
     S: copy(S),
+    ...(auto && { auto: 1 }),
   });
-  H = H.slice(0, 40);
+  const van = [0, 0];
+  H = H.filter(h => ++van[h.auto ? 1 : 0] <= 40);
   return saveH();
+}
+
+/* Datos de una obra en texto, para saber si dos son iguales. No cuenta lo que solo cambia
+   la vista (modo, unidades, moneda, pestañas y tipo de gráfico) ni las filas en blanco */
+const huella = x => {
+  const { p, w, m, c } = merge(copy(x));
+  p.mo = c.g = c.pg = c.pt = '';
+  m.els = m.els.filter(e => e.d.some(v => v));
+  c.r = c.r.filter(r => r.n || r.a || r.m || r.b || r.x);
+  return JSON.stringify([p, w, m, c]);
+};
+
+/* Antes de reemplazar la obra abierta, la deja en el historial. No repite una versión que
+   ya está guardada, ni guarda el ejemplo sin cambios o una obra vacía.
+   Devuelve el texto que se agrega al aviso */
+function resguardar() {
+  const h = huella(S),
+    v = vacio();
+  v.p.t = S.p.t;
+  if (h === huella(DEF) || h === huella(v)) return '';
+  const ya = H.some(x => {
+    try {
+      return huella(x.S) === h;
+    } catch {
+      return false;
+    }
+  });
+  return (ya ? saveH() : guardar('', true))
+    ? ' La obra anterior quedó en Guardados.'
+    : ' La obra anterior quedó en Guardados, pero este navegador no permite guardar: se perderá al cerrar.';
 }
 
 /* Versiones elegidas para comparar; vacío es el proyecto abierto */
@@ -78,7 +111,7 @@ function drawH() {
             .filter(Boolean)
             .join(' · ');
         } catch {}
-        return `<div class="hs"><div><b>${esc(h.n)}</b><span class="h">${fh(h.t)}</span><span class="h">${esc(r)}</span></div><div class="acts"><button class="q" data-abrir="${h.id}">Abrir</button><button class="q" data-comp="${h.id}">Comparar</button><button class="x" data-borrar="${h.id}" aria-label="Eliminar ${esc(h.n)}">×</button></div></div>`;
+        return `<div class="hs"><div><b>${esc(h.n)}</b><span class="h">${fh(h.t)}${h.auto ? ' · Guardado automático' : ''}</span><span class="h">${esc(r)}</span></div><div class="acts"><button class="q" data-abrir="${h.id}">Abrir</button><button class="q" data-comp="${h.id}">Comparar</button><button class="x" data-borrar="${h.id}" aria-label="Eliminar ${esc(h.n)}">×</button></div></div>`;
       }).join('')
     : '<p class="mut">Todavía no hay versiones guardadas.</p>';
   const op = [['', 'Proyecto abierto ahora'], ...H.map(h => [h.id, `${h.n} (${fh(h.t)})`])],

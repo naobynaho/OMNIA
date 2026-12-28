@@ -120,14 +120,14 @@ const toast = (m, u) => {
   );
 };
 
-/* Hace un cambio grande y permite deshacerlo */
+/* Hace un cambio grande y permite deshacerlo. Si f devuelve un texto, se agrega al aviso */
 const cambiar = (m, f) => {
   const a = { S: copy(S), H: [...H] };
-  f();
+  const x = f();
   save();
   saveH();
   all();
-  toast(m, a);
+  toast(m + (x || ''), a);
 };
 
 /* Va a una página */
@@ -138,10 +138,8 @@ const ir = h => {
 
 /* Empieza un proyecto nuevo según lo que se necesita */
 function nuevo(q) {
-  const ej = ejTodo(),
-    algo = !ej && (S.p.n || areaN() || S.m.L || S.m.els.length || S.c.r.length);
-  cambiar(algo ? 'Proyecto nuevo. El anterior quedó en Guardados.' : 'Proyecto nuevo.', () => {
-    if (algo) guardar();
+  cambiar('Proyecto nuevo.', () => {
+    const x = resguardar();
     S = vacio();
     if (q === 'pared') S.sub.m = 'paredes';
     if (q === 'concreto') {
@@ -150,6 +148,7 @@ function nuevo(q) {
     }
     if (q === 'escombros') S.p.t = 'demolicion';
     if (q === 'tiempo') S.c.r = [nueva([])];
+    return x;
   });
   ir({ obra: 'proyecto', pared: 'materiales', concreto: 'materiales', escombros: 'residuos', tiempo: 'cronograma' }[q]);
   const f = { obra: 'pn', pared: 'wL', concreto: 'e0d0', escombros: 'ra', tiempo: 'a0n' }[q];
@@ -234,8 +233,9 @@ document.addEventListener('click', async e => {
   else if (d.nuevo) nuevo(d.nuevo);
   else if (d.ejemplo)
     cambiar('Se cargó el proyecto de ejemplo.', () => {
-      if (!ejTodo() && (S.p.n || areaN())) guardar();
+      const x = resguardar();
       S = { ...copy(DEF), modo: S.modo, u: S.u };
+      return x;
     });
   else if (d.guardar) {
     const n = d.guardar === '2' ? $('hNom').value.trim() : '';
@@ -248,9 +248,11 @@ document.addEventListener('click', async e => {
   } else if (d.abrir) {
     const h = H.find(x => x.id === d.abrir);
     cambiar('Se abrió la versión guardada.', () => {
-      const m = S.modo;
+      const m = S.modo,
+        x = resguardar();
       S = merge(copy(h.S));
       S.modo = m;
+      return x;
     });
     ir('proyecto');
   } else if (d.comp) {

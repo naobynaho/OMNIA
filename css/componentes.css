@@ -354,6 +354,7 @@
 #toast button {
   background: var(--amarillo);
   min-height: 40px;
+  flex-shrink: 0;
 }
 #toast:not(:has(button:not([hidden]))) {
   padding: 12px 18px;

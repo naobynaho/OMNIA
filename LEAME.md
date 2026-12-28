@@ -208,12 +208,12 @@ Se compararon la página original y la separada, haciendo lo mismo en ambas, en 
 
 ## Problemas encontrados
 
-Ya existían en la página original. **No se corrigió ninguno**, para no mezclar cambios con la separación ni con el diseño.
+Ya existían en la página original. Los puntos 1 y 2 se corrigieron después: `resguardar()`, en `historial.js`, guarda la obra abierta antes de cargar el ejemplo, abrir una versión o empezar un proyecto nuevo. Los demás siguen sin corregir.
 
 ### Pueden confundir o hacer perder datos
-1. **Cargar el ejemplo puede borrar una obra sin guardarla.** Si el proyecto no tiene nombre ni área (por ejemplo, solo una pared), no pasa al historial. Solo queda el botón "Deshacer", durante 9 segundos.
-2. **Abrir una versión guardada reemplaza el proyecto abierto** sin guardarlo antes. También depende de "Deshacer".
-3. **El historial conserva 40 versiones.** Al guardar la 41, la más antigua se borra sin aviso.
+1. **Corregido.** Cargar el ejemplo podía borrar una obra sin guardarla, si no tenía nombre ni área.
+2. **Corregido.** Abrir una versión guardada reemplazaba el proyecto abierto sin guardarlo antes.
+3. **El historial conserva 40 versiones** guardadas por la persona y, aparte, 40 automáticas. Al pasar de 40, la más antigua de ese grupo se borra sin aviso.
 4. **Dos pestañas abiertas a la vez se pisan.** Queda guardado lo último que se escribió en cualquiera de ellas.
 5. **Al comparar versiones con distinta unidad de tiempo**, la duración de la opción B aparece como "Sin dato".
 
