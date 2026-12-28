@@ -6,9 +6,9 @@
 
 .pre {
   display: flex;
-  border-radius: 12px;
+  border-radius: var(--r-chico);
   overflow: hidden;
-  border: 1px solid #0002;
+  border: 1px solid var(--linea);
 }
 .pf {
   flex: 0 0 clamp(168px, 34%, 350px);
@@ -23,7 +23,7 @@
   gap: 8px;
   align-items: center;
   padding: 0 10px;
-  border-top: 1px solid #0001;
+  border-top: 1px solid var(--linea);
 }
 .pf > .hd,
 .pf > .ft {
@@ -31,27 +31,26 @@
   border: 0;
   background: var(--pg);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
 }
 .pf .nm {
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.2;
   max-height: 2.4em;
   overflow: hidden;
 }
 .pf b {
-  font-family: "Naho Letra", sans-serif;
-  font-size: 18px;
+    font-size: 16px;
 }
 .pf > .ft {
   display: flex;
-  border-top: 1px solid #0002;
+  border-top: 1px solid var(--linea);
 }
 #ps {
   flex: 1;
   display: grid;
   align-content: start;
-  font-size: 16px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 #ps > span {
@@ -59,8 +58,8 @@
   display: grid;
   place-content: center;
   text-align: center;
-  border-top: 1px solid #0001;
-  border-left: 1px solid #0001;
+  border-top: 1px solid var(--linea);
+  border-left: 1px solid var(--linea);
   padding: 0 4px;
   white-space: nowrap;
 }
@@ -73,20 +72,20 @@
   line-height: 1.15;
 }
 #ps > .ft {
-  border-top: 1px solid #0002;
+  border-top: 1px solid var(--linea);
 }
 #ps small {
   font-weight: 400;
-  font-size: 15px;
+  font-size: 13px;
 }
 #ps .a {
-  background: #cfe0f9;
+  background: var(--azul-claro);
 }
 #ps .k {
-  background: #ffc9b0;
+  background: var(--terracota);
 }
 #ps .mx {
-  background: #ffdc82;
+  background: var(--amarillo);
 }
 .pb {
   display: grid;
@@ -95,8 +94,8 @@
   align-items: start;
 }
 .pb .fr {
-  background: #f4f7fd;
-  border-radius: 14px;
+  background: var(--suave);
+  border-radius: var(--r-chico);
   padding: 18px;
   display: grid;
   gap: 16px;
@@ -124,20 +123,20 @@
   text-align: left;
 }
 .pz:hover {
-  background: #eef3fb;
+  background: var(--suave);
 }
 .pz.on {
-  background: #ffeadf;
+  background: var(--terracota-claro);
   font-weight: 700;
 }
 .pz i {
   display: block;
   height: 18px;
   border-radius: 5px;
-  background: #aecbf3;
+  background: var(--azul);
 }
 .pz.on i {
-  background: #ffb394;
+  background: var(--terracota);
 }
 .pz span:last-child {
   text-align: right;
@@ -155,7 +154,7 @@
 }
 .sum .rc {
   font-size: clamp(18px, 2vw, 23px);
-  color: var(--hit);
+  color: var(--ink);
   line-height: 1.25;
 }
 .ac {
@@ -164,20 +163,18 @@
   gap: 8px;
   align-items: end;
   padding: 8px 0;
-  border-top: 1px solid #0001;
+  border-top: 1px solid var(--linea);
 }
 .ac .cd {
-  font:
-    600 20px "Naho Letra",
-    sans-serif;
+  font: 600 16px var(--f-texto);
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: var(--blu);
+  border-radius: var(--r-chico);
+  background: var(--azul-claro);
 }
 .ac .cd.k {
-  background: #ffcdb5;
+  background: var(--terracota);
 }
 .ac .ds {
   display: grid;
@@ -187,8 +184,8 @@
 }
 .ac .er {
   grid-column: 2/-1;
-  color: #a3261a;
-  font-size: 16px;
+  color: var(--rojo);
+  font-size: 14px;
   font-weight: 600;
 }
 .ac:not(:first-child) label {
@@ -210,7 +207,7 @@
   margin: 0;
 }
 tr.k td {
-  background: #ffeadf;
+  background: var(--terracota-claro);
 }
 #net svg {
   display: block;
@@ -230,11 +227,11 @@ tr.k td {
 .gr small {
   display: block;
   color: var(--mut);
-  font-size: 16px;
+  font-size: 14px;
 }
 .tk {
   height: 34px;
-  background: #f1f5fc;
+  background: var(--suave);
   border-radius: 8px;
   padding: 0 54px;
 }
@@ -244,20 +241,20 @@ tr.k td {
 .tk .in {
   position: relative;
   height: 100%;
-  background: repeating-linear-gradient(90deg, #d5deec 0 1px, #0000 1px var(--s));
+  background: repeating-linear-gradient(90deg, var(--linea) 0 1px, #0000 1px var(--s));
 }
 .tk i {
   position: absolute;
   top: 6px;
   height: 22px;
   border-radius: 6px;
-  background: #aecbf3;
+  background: var(--azul);
 }
 .tk i.k {
-  background: #ffb394;
+  background: var(--terracota);
 }
 .tk i.l {
-  background: #cfbdea;
+  background: #c9c0de;
 }
 .tk em {
   position: absolute;
@@ -265,7 +262,7 @@ tr.k td {
   height: 22px;
   line-height: 22px;
   font-style: normal;
-  font-size: 15px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -278,7 +275,7 @@ tr.k td {
 }
 .ax {
   padding: 0 54px;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--mut);
 }
 .ax > div {
@@ -305,7 +302,7 @@ tr.k td {
   justify-content: space-between;
   gap: 10px 20px;
   background: var(--pg);
-  border-radius: 14px;
+  border-radius: var(--r-chico);
   padding: 12px 16px;
   margin: 4px 0 14px;
 }
@@ -316,8 +313,8 @@ tr.k td {
 .pgv {
   max-height: min(44vh, 430px);
   overflow: auto;
-  border: 1px solid #0002;
-  border-radius: 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-chico);
   margin: 12px 0 16px;
 }
 .pgv th,
@@ -337,15 +334,15 @@ tr.k td {
   position: sticky;
   top: 0;
   background: #fff;
-  box-shadow: 0 1px 0 #0002;
+  box-shadow: 0 1px 0 var(--linea);
   vertical-align: top;
   font-weight: 400;
 }
 .pgv select {
   min-width: 164px;
   height: 40px;
-  font-size: 17px;
-  background: #e6effd;
+  font-size: 15px;
+  background: var(--azul-claro);
 }
 @supports (field-sizing: content) {
   .pgv select {
@@ -357,14 +354,14 @@ tr.k td {
 }
 
 .pgv .no {
-  color: #8b93a0;
+  color: var(--mut);
 }
 .pgv .no select {
   background: #fff;
   font-weight: 400;
 }
 .pgv td.mal {
-  background: #ffe0d3;
+  background: var(--rojo-claro);
 }
 .pgv tr:first-child td {
   border-top: 0;

@@ -6,7 +6,7 @@
 
 /* Título de cada parte, con el botón "Editar datos" */
 const cab = (k, t, h) =>
-  `<div class="cab"><h2>${t}</h2>${esEj(k) ? '<span class="ej">Datos de ejemplo</span>' : ''}<a class="btn" href="#${h}">Editar datos</a></div>`;
+  `<div class="cab"><h2>${t}</h2>${esEj(k) ? '<span class="ej">Datos de ejemplo</span>' : ''}<a class="btn q" href="#${h}">Editar datos</a></div>`;
 
 /* Muestra el resumen completo */
 function drawS() {
@@ -44,14 +44,14 @@ function drawS() {
       ? ['Plazo necesario', Q ? Q.p : '…', Q ? `Para tener ${med(c.pc, '%', 1)} de probabilidad${fu}` : 'Sin calcular']
       : ['Probabilidad', Q ? Q.p.replace('<', '&lt;') : '…', Q ? cap(frase(c.po, nv(c.T))) + fu : 'Sin calcular'];
   const bl =
-    '<p class="aviso" style="background:#ffe5da"><b>Estimación orientativa.</b> No sustituye planos, especificaciones ni la validación de un profesional. Los elementos estructurales requieren diseño y firma de un ingeniero.</p>';
+    '<p class="aviso"><b>Estimación orientativa.</b> No sustituye planos, especificaciones ni la validación de un profesional. Los elementos estructurales requieren diseño y firma de un ingeniero.</p>';
   $('z-g').innerHTML =
     (ej.length
       ? `<p class="aviso">${lista(ej)} todavía ${ej.length > 1 ? 'tienen' : 'tiene'} los datos de ejemplo.</p>`
       : '') +
-    `<div class="kp tres">${[['#ffe0c6', 'Concreto', V_(o.conT), `${pl(o.saco, 'bolsa', 'bolsas')} de cemento en toda la obra`], ['#ffe0c6', 'Bloques', F(o.blo), `Para ${A_(o.mam, 1)} de pared de bloque`], ['#fff0b8', 'Residuos', W.r ? N(W.r.kg / 1000) + ' t' : '…', W.r ? pl(W.r.viajes, 'viaje de camión', 'viajes de camión') : W.e], ['#dae7fc', 'Duración', ok ? uq(R.D) : '…', ok ? (tec() ? 'Ruta crítica: ' + R.paths[0].join(' → ') : pl(R.L.length, 'actividad', 'actividades')) : R.vacio ? 'Sin actividades' : 'Hay actividades por corregir'], ['#dae7fc', 'Finalización', fin ? fd(fin, 1) : '…', d0 ? 'Inicio: ' + fd(d0, 1) : 'Sin fecha de inicio'], tec() ? ['#dae7fc', ...q1] : ['#e4f5ee', 'Presupuesto', b.hay ? M(b.t) : '…', b.hay ? 'Orientativo' : 'Faltan los precios']].map(k => `<div style="background:${k[0]}"><span class="lb">${k[1]}</span><div class="num">${k[2]}</div><span class="sm">${k[3]}</span></div>`).join('')}</div>
+    `<div class="kp tres">${[['var(--terracota-claro)', 'Concreto', V_(o.conT), `${pl(o.saco, 'bolsa', 'bolsas')} de cemento en toda la obra`], ['var(--terracota-claro)', 'Bloques', F(o.blo), `Para ${A_(o.mam, 1)} de pared de bloque`], ['var(--verde-claro)', 'Residuos', W.r ? N(W.r.kg / 1000) + ' t' : '…', W.r ? pl(W.r.viajes, 'viaje de camión', 'viajes de camión') : W.e], ['var(--azul-claro)', 'Duración', ok ? uq(R.D) : '…', ok ? (tec() ? 'Ruta crítica: ' + R.paths[0].join(' → ') : pl(R.L.length, 'actividad', 'actividades')) : R.vacio ? 'Sin actividades' : 'Hay actividades por corregir'], ['var(--azul-claro)', 'Finalización', fin ? fd(fin, 1) : '…', d0 ? 'Inicio: ' + fd(d0, 1) : 'Sin fecha de inicio'], tec() ? ['var(--azul-claro)', ...q1] : ['var(--amarillo-claro)', 'Presupuesto', b.hay ? M(b.t) : '…', b.hay ? 'Orientativo' : 'Faltan los precios']].map(k => `<div style="background:${k[0]}"><span class="lb">${k[1]}</span><div class="num">${k[2]}</div><span class="sm">${k[3]}</span></div>`).join('')}</div>
 <div class="du"><div><h3>Ficha del proyecto</h3>${fi([['Tipo de obra', TO[p.t]], p.t !== 'demolicion' && ['Sistema', T[p.s].n], p.t === 'remodelacion' ? ['Área por botar', nv(p.ad) == null ? 'Sin dato' : A_(nv(p.ad))] : null, [p.t === 'remodelacion' ? 'Área nueva' : 'Área construida', areaN() ? A_(areaN()) : 'Sin dato'], ['Plantas', plantas()], ['Altura de paredes', alto() ? L_(alto()) : 'Sin dato'], ['Estado', ES[p.e]], zona() && ['Zona sísmica', zona()]])}</div>
-<div><h3>Presupuesto orientativo</h3>${fi([...b.f.map(x => [x[0], fp(x[1]) + (x[2] ? chi(esc(x[2])) : '')]), nv(p.imp) && [`Imprevistos (${med(p.imp, '%', 1)})`, M(b.im)], ['Total', b.hay ? `<span style="font-size:22px;color:var(--hit)">${M(b.t)}</span>` : 'Faltan los precios']])}${b.hay && areaN() ? `<p class="sm mut" style="margin:8px 0 0">Equivale a ${M(b.t / (areaN() / uf('a')))} por ${us('a')}. Solo incluye los datos ingresados.</p>` : ''}${T0 ? `<p class="sm mut" style="margin:8px 0 0">Las actividades del cronograma suman ${M(T0)}. Ese monto no se agrega al total, porque puede incluir los materiales.</p>` : ''}</div></div>${bl}`;
+<div><h3>Presupuesto orientativo</h3>${fi([...b.f.map(x => [x[0], fp(x[1]) + (x[2] ? chi(esc(x[2])) : '')]), nv(p.imp) && [`Imprevistos (${med(p.imp, '%', 1)})`, M(b.im)], ['Total', b.hay ? `<span style="font-size:20px">${M(b.t)}</span>` : 'Faltan los precios']])}${b.hay && areaN() ? `<p class="sm mut" style="margin:8px 0 0">Equivale a ${M(b.t / (areaN() / uf('a')))} por ${us('a')}. Solo incluye los datos ingresados.</p>` : ''}${T0 ? `<p class="sm mut" style="margin:8px 0 0">Las actividades del cronograma suman ${M(T0)}. Ese monto no se agrega al total, porque puede incluir los materiales.</p>` : ''}</div></div>${bl}`;
   $('z-w').innerHTML =
     cab('w', 'Residuos de construcción', 'residuos') +
     (W.r
@@ -175,7 +175,7 @@ function drawS() {
             ['Costo de las actividades', T0 ? M(T0) : 'Faltan los costos'],
             B && B.mx && ['Mayor gasto por ' + B.nm, M(B.mx) + chi(pa)],
           ],
-        )}</div></div>${Q && tec() ? `<p class="aviso" style="background:var(--pg)">${Q.f} <b>${Q.p.replace('<', '&lt;')}</b><br><span class="sm">${Q.z}</span></p>` : ''}
+        )}</div></div>${Q && tec() ? `<p class="aviso dato">${Q.f} <b>${Q.p.replace('<', '&lt;')}</b><br><span class="sm">${Q.z}</span></p>` : ''}
 <div class="blo"><h3>Actividades</h3>${tb(
           [
             'Código',

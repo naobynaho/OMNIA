@@ -106,7 +106,7 @@ function drawP(R) {
     $(s).style.display = q.e || q.s < E ? 'none' : '';
     if (!q.e) bell($(s), q);
   }
-  if (q.pert) $('rP').innerHTML = '<button data-pert="1">Cambiar a PERT</button>';
+  if (q.pert) $('rP').innerHTML = '<button class="q" data-pert="1">Cambiar a PERT</button>';
   $('plB').hidden = !!b.e || b.s < E;
   if (!b.e && b.s > E) {
     const st = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(k => (4.4 * b.s) / k <= 10) || 1e3,
@@ -141,10 +141,10 @@ function bell(v, q) {
     h = cl(hi),
     tx = Math.min(W - 60, Math.max(60, X(cl(isFinite(lo) && isFinite(hi) ? (lo + hi) / 2 : t)))),
     ln = x =>
-      isFinite(x) ? `<path d="M${X(cl(x))} ${B}V28" stroke="#a63f18" stroke-width="2" stroke-dasharray="5 4"/>` : '';
+      isFinite(x) ? `<path d="M${X(cl(x))} ${B}V28" stroke="#a0522f" stroke-width="2" stroke-dasharray="5 4"/>` : '';
   v.setAttribute('viewBox', `0 0 ${W} ${H}`);
   v.setAttribute('aria-label', `Curva normal con media ${uq(mu)}. ${q.f} ${q.p}`);
-  v.innerHTML = `<path d="M${X(a)} ${B}L${pts(a, b)}L${X(b)} ${B}Z" fill="#dfe9f8"/>${h > l ? `<path d="M${X(l)} ${B}L${pts(l, h)}L${X(h)} ${B}Z" fill="#ffc3a8"/>` : ''}<path d="M${pts(a, b)}" fill="none" stroke="#6f8fb5" stroke-width="2.4"/><path d="M14 ${B}H${W - 14}" stroke="#566174"/>${ln(lo)}${ln(hi)}<text x="${tx}" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="#a63f18">${cap(uq(t))}</text>${[-2, 0, 2].map(k => `<text x="${X(mu + k * s)}" y="${B + 18}" text-anchor="middle" font-size="16" fill="#2f3a4c">${F(mu + k * s, s < 1 ? 2 : 1)}</text>`).join('')}<text x="${W / 2}" y="${H - 5}" text-anchor="middle" font-size="16" fill="#566174">${cap(u1()[1])}${lab()}</text>`;
+  v.innerHTML = `<path d="M${X(a)} ${B}L${pts(a, b)}L${X(b)} ${B}Z" fill="#e1ecfc"/>${h > l ? `<path d="M${X(l)} ${B}L${pts(l, h)}L${X(h)} ${B}Z" fill="#f4cbb8"/>` : ''}<path d="M${pts(a, b)}" fill="none" stroke="#6f8fb5" stroke-width="2.4"/><path d="M14 ${B}H${W - 14}" stroke="#625e70"/>${ln(lo)}${ln(hi)}<text x="${tx}" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="#a0522f">${cap(uq(t))}</text>${[-2, 0, 2].map(k => `<text x="${X(mu + k * s)}" y="${B + 18}" text-anchor="middle" font-size="16" fill="#33303d">${F(mu + k * s, s < 1 ? 2 : 1)}</text>`).join('')}<text x="${W / 2}" y="${H - 5}" text-anchor="middle" font-size="16" fill="#625e70">${cap(u1()[1])}${lab()}</text>`;
 }
 
 /* Paso actual de la guía */

@@ -1,1 +1,5 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 48 48'><path d='M8 27a16 16 0 0 1 32 0Z' fill='#ffdc82'/><path d='M19 12a5 5 0 0 1 10 0V27H19Z' fill='#ffc08e'/><rect x='3' y='26' width='42' height='6' rx='3' fill='#a9daf0'/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 48 48">
+  <path d="M8 27a16 16 0 0 1 32 0Z" fill="#ffdc82"/>
+  <path d="M19 12a5 5 0 0 1 10 0V27H19Z" fill="#ecb8a0"/>
+  <rect x="3" y="26" width="42" height="6" rx="3" fill="#5d586b"/>
+</svg>

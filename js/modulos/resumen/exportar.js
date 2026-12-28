@@ -154,7 +154,7 @@ async function hacerPdf() {
         y = 18;
       }
     },
-    par = (t, z = 10, b = 0, c = [47, 58, 76], x = X, w = A) => {
+    par = (t, z = 10, b = 0, c = [51, 48, 61], x = X, w = A) => {
       if (!t) return;
       d.setFont('helvetica', b ? 'bold' : 'normal');
       d.setFontSize(z);
@@ -177,23 +177,28 @@ async function hacerPdf() {
         font: 'helvetica',
         fontSize: 8.5,
         cellPadding: 1.5,
-        textColor: [47, 58, 76],
-        lineColor: [215, 220, 226],
+        textColor: [51, 48, 61],
+        lineColor: [225, 223, 231],
         lineWidth: { top: 0.15 },
         overflow: 'linebreak',
       },
-      headStyles: { fontStyle: 'bold', fillColor: [228, 245, 238] },
+      headStyles: { fontStyle: 'bold', fillColor: [255, 243, 205] },
       columnStyles: f,
     });
     y = d.lastAutoTable.finalY + 5;
   };
   d.setFillColor(255, 220, 130);
-  d.rect(0, 0, W, 6, 'F');
-  par('OMNIA by Naho', 11, 1, [166, 63, 24]);
+  d.rect(0, 0, W, 5, 'F');
+  d.setFillColor(93, 88, 107);
+  for (let x = -4; x < W; x += 9) {
+    d.triangle(x, 5, x + 4.5, 5, x + 3.5, 0, 'F');
+    d.triangle(x + 4.5, 5, x + 8, 0, x + 3.5, 0, 'F');
+  }
+  par('OMNIA by Naho', 11, 1, [93, 88, 107]);
   y += 2;
   par(lat(S.p.n || 'Resumen del proyecto'), 20, 1);
   const f0 = qa('#z-f .fi>div').map(r => [txt(r.children[0]), txt(r.children[1])]);
-  par(f0.map(r => r.join(': ')).join('   |   '), 9.5, 0, [86, 97, 116]);
+  par(f0.map(r => r.join(': ')).join('   |   '), 9.5, 0, [98, 94, 112]);
   y += 2;
   const oc = sp.map(e => e.hidden);
   sp.forEach(e => (e.hidden = false));
@@ -215,7 +220,7 @@ async function hacerPdf() {
         return;
       }
       if (t === 'P' || e.classList.contains('fo')) {
-        par(txt(e), 9, 0, e.classList.contains('mut') ? [86, 97, 116] : undefined);
+        par(txt(e), 9, 0, e.classList.contains('mut') ? [98, 94, 112] : undefined);
         return;
       }
       if (t === 'DL') {
@@ -251,10 +256,10 @@ async function hacerPdf() {
             font: 'helvetica',
             fontSize: 9.5,
             cellPadding: 3,
-            textColor: [47, 58, 76],
+            textColor: [51, 48, 61],
             lineColor: [255, 255, 255],
             lineWidth: 1.2,
-            fillColor: [228, 245, 238],
+            fillColor: [255, 243, 205],
           },
         });
         y = d.lastAutoTable.finalY + 5;
@@ -309,14 +314,14 @@ async function hacerPdf() {
           sal(7);
           d.setFont('helvetica', 'normal');
           d.setFontSize(8.5);
-          d.setTextColor(47, 58, 76);
+          d.setTextColor(51, 48, 61);
           d.text(d.splitTextToSize(lat(x.c + '. ' + x.n), 54)[0] || '', X, y + 3.6);
-          d.setFillColor(...(x.k ? [255, 179, 148] : [174, 203, 243]));
+          d.setFillColor(...(x.k ? [236, 184, 160] : [174, 203, 243]));
           d.roundedRect(x0 + (x.IC / D_) * an, y, Math.max(0.8, (x.d / D_) * an), 4.8, 1, 1, 'F');
           y += 6.4;
         });
         y += 1;
-        par(`Escala: 0 a ${x1(R.D)} ${u1()[1]}. En naranja, las actividades críticas.`, 8.5, 0, [86, 97, 116]);
+        par(`Escala: 0 a ${x1(R.D)} ${u1()[1]}. En terracota, las actividades críticas.`, 8.5, 0, [98, 94, 112]);
         return;
       }
       for (const c of [...e.children]) await go(c);
@@ -337,7 +342,7 @@ async function hacerPdf() {
     d.setPage(i);
     d.setFont('helvetica', 'normal');
     d.setFontSize(8);
-    d.setTextColor(86, 97, 116);
+    d.setTextColor(98, 94, 112);
     d.text('Estimación orientativa. No sustituye planos, especificaciones ni validación profesional.', X, 272);
     d.text(`${i} de ${n}`, W - X, 272, { align: 'right' });
   }

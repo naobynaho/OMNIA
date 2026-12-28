@@ -1,48 +1,73 @@
 /*
   BASE
   Colores, letra, títulos, casillas, botones y contenedores generales.
-  Los colores de cada página se definen aquí con --pg (fondo) y --pg2 (acento).
+  Para cambiar la identidad de toda la página, empiece por :root.
 */
 
 :root {
   color-scheme: light;
-  --ink: #2f3a4c;
-  --mut: #566174;
-  --sky: #d6f0fb;
-  --sky2: #a9daf0;
-  --yel: #fff0b8;
-  --yel2: #ffdc82;
-  --ora: #ffe0c6;
-  --ora2: #ffc08e;
-  --blu: #dae7fc;
-  --blu2: #aecbf3;
-  --cre: #fff8e6;
-  --hit: #a63f18;
-  --edge: #8b95a5;
-  --pg: var(--sky);
-  --pg2: var(--sky2);
+
+  /* Paleta: variantes claras. "claro" es para fondos y el otro para detalles */
+  --amarillo: #ffdc82;
+  --amarillo-claro: #fff3cd;
+  --terracota: #ecb8a0;
+  --terracota-claro: #fae6dc;
+  --verde: #a9d6b4;
+  --verde-claro: #e0f2e4;
+  --celeste: #a9daf0;
+  --celeste-claro: #ddf2fb;
+  --azul: #aecbf3;
+  --azul-claro: #e1ecfc;
+  --carbon: #5d586b;
+  --carbon-claro: #e9e8ee;
+  --rojo: #b3261e;
+  --rojo-claro: #fde3e0;
+
+  /* Textos, líneas y superficies */
+  --ink: #33303d;
+  --mut: #625e70;
+  --edge: #918d9e;
+  --linea: #e1dfe7;
   --card: #fff;
+  --fondo: #f8f8fa;
+  --suave: #f3f2f6;
+  --enlace: #1f5f8b;
+
+  /* Esquinas */
+  --r: 12px;
+  --r-chico: 8px;
+
+  /* Letras */
+  --f-logo: "Naho Letra", "Segoe Print", cursive;
+  --f-titulo: Montserrat, "Segoe UI", Arial, sans-serif;
+  --f-texto: Inter, "Segoe UI", Arial, sans-serif;
+
+  /* Color de la página abierta: --pg (fondo) y --pg2 (detalle) */
+  --pg: var(--celeste-claro);
+  --pg2: var(--celeste);
 }
-body[data-tab="residuos"] {
-  --pg: var(--yel);
-  --pg2: var(--yel2);
+body[data-tab="proyecto"] {
+  --pg: var(--amarillo-claro);
+  --pg2: var(--amarillo);
 }
 body[data-tab="materiales"] {
-  --pg: var(--ora);
-  --pg2: var(--ora2);
+  --pg: var(--terracota-claro);
+  --pg2: var(--terracota);
+}
+body[data-tab="residuos"] {
+  --pg: var(--verde-claro);
+  --pg2: var(--verde);
 }
 body[data-tab="cronograma"] {
-  --pg: var(--blu);
-  --pg2: var(--blu2);
+  --pg: var(--azul-claro);
+  --pg2: var(--azul);
 }
-body[data-tab="resumen"] {
-  --pg: #dcf2ea;
-  --pg2: #a5dcc8;
+body[data-tab="resumen"],
+body[data-tab="guardados"] {
+  --pg: var(--carbon-claro);
+  --pg2: #cbc8d6;
 }
-body[data-tab="referencias"] {
-  --pg: var(--cre);
-  --pg2: var(--yel2);
-}
+
 * {
   box-sizing: border-box;
   min-width: 0;
@@ -52,12 +77,9 @@ body[data-tab="referencias"] {
 }
 body {
   margin: 0;
-  background: var(--pg);
+  background: var(--fondo);
   color: var(--ink);
-  font:
-    18px/1.45 "Naho Letra",
-    "Segoe Print",
-    sans-serif;
+  font: 16px/1.5 var(--f-texto);
   overflow-x: clip;
   min-height: 100vh;
   display: flex;
@@ -68,23 +90,34 @@ main {
 }
 h1,
 h2,
-h3,
-.num {
+h3 {
+  font-family: var(--f-titulo);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 h1 {
-  font-size: clamp(32px, 4.4vw, 46px);
-  line-height: 1.35;
-  margin: 0 0 4px;
+  font-size: clamp(28px, 3.6vw, 38px);
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
 }
 h2 {
-  font-size: 24px;
+  font-size: 21px;
   margin: 0 0 12px;
 }
 h3 {
-  font-size: 18px;
+  font-size: 16px;
   margin: 0 0 6px;
+}
+h4 {
+  font-weight: 600;
+}
+/* Números de los resultados */
+.num {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 p {
   margin: 0 0 12px;
@@ -94,16 +127,16 @@ p {
   color: var(--mut);
 }
 .sm {
-  font-size: 16px;
+  font-size: 14px;
 }
 a {
-  color: #1f5f8b;
+  color: var(--enlace);
 }
 label,
 .lb,
 legend {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
   display: block;
   margin-bottom: 4px;
   padding: 0;
@@ -113,66 +146,124 @@ fieldset {
   margin: 0;
   padding: 0;
 }
+
+/* ---------- Casillas ---------- */
 input[type="number"],
 input[type="text"],
 input[type="date"],
 select {
   width: 100%;
   height: 44px;
-  font:
-    600 18px "Naho Letra",
-    sans-serif;
-  padding: 4px 10px;
-  border: 1.5px solid var(--edge);
-  border-radius: 10px;
+  font: 500 16px var(--f-texto);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-chico);
   background: #fff;
   color: var(--ink);
 }
+select {
+  padding: 4px 4px 4px 9px;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  font: 400 16px/1.45 var(--f-texto);
+  padding: 12px 14px;
+  border: 2px dashed var(--edge);
+  border-radius: var(--r-chico);
+  background: var(--suave);
+  color: var(--ink);
+  resize: vertical;
+}
+::placeholder {
+  color: var(--mut);
+  opacity: 1;
+}
+input[aria-invalid="true"] {
+  border-color: var(--rojo);
+  background: var(--rojo-claro);
+}
+
+/* ---------- Botones ----------
+   Amarillo: acción principal (sin clase)
+   .q: acción secundaria
+   .peligro: borra datos
+   .x: cerrar. Es rojo si además tiene data-del o data-borrar */
 button,
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  font:
-    600 18px "Naho Letra",
-    sans-serif;
-  padding: 6px 18px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--pg2);
+  font: 600 15px/1.25 var(--f-texto);
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--r-chico);
+  background: var(--amarillo);
   color: var(--ink);
   cursor: pointer;
   text-decoration: none;
+  transition: background 0.15s;
 }
-button.q {
+button:hover,
+.btn:hover {
+  background: #ffcf57;
+}
+button.q,
+.btn.q {
   background: #fff;
-  box-shadow: inset 0 0 0 1.5px var(--edge);
+  border-color: var(--edge);
+}
+button.q:hover,
+.btn.q:hover {
+  background: var(--suave);
+}
+button.peligro {
+  background: #fff;
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+button.peligro:hover {
+  background: var(--rojo-claro);
 }
 button.x {
   padding: 0;
   width: 44px;
   flex: none;
   background: none;
-  font-size: 24px;
+  font-size: 22px;
+  font-weight: 400;
   line-height: 1;
 }
 button.x:hover {
-  background: #ffe3da;
+  background: #0001;
+}
+button.x[data-del],
+button.x[data-borrar] {
+  color: var(--rojo);
+}
+button.x[data-del]:hover,
+button.x[data-borrar]:hover {
+  background: var(--rojo-claro);
 }
 :focus-visible {
-  outline: 3px solid #1f5f8b;
+  outline: 3px solid var(--enlace);
   outline-offset: 2px;
 }
+
+/* ---------- Contenedores ---------- */
 .wrap {
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  padding: clamp(24px, 3vw, 40px) max(3vw, 16px) 48px;
+  padding: clamp(24px, 3vw, 36px) max(3vw, 16px) 48px;
 }
 .card {
   background: var(--card);
-  border-radius: 18px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r);
   padding: clamp(16px, 2vw, 26px);
 }
 .acts {
@@ -184,29 +275,24 @@ button.x:hover {
 .scroll {
   overflow-x: auto;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 
+/* ---------- Tablas ---------- */
 table {
   border-collapse: collapse;
   width: 100%;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 th,
 td {
   text-align: right;
   padding: 9px 10px;
-  border-top: 1px solid #0001;
+  border-top: 1px solid var(--linea);
   white-space: nowrap;
 }
 th {
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 600;
   vertical-align: bottom;
   border: 0;
   white-space: normal;
@@ -216,20 +302,15 @@ td:nth-child(-n + 2) {
   text-align: left;
   white-space: normal;
 }
-textarea {
-  display: block;
-  width: 100%;
-  min-height: 112px;
-  font:
-    400 18px/1.4 "Naho Letra",
-    sans-serif;
-  padding: 12px 14px;
-  border: 2px dashed #8fb3ea;
-  border-radius: 12px;
-  background: #f4f7fd;
-  color: var(--ink);
-  resize: vertical;
+
+/* ---------- Modo sencillo y modo técnico ---------- */
+body[data-modo="sencillo"] .tec {
+  display: none !important;
 }
+body[data-modo="tecnico"] .sen {
+  display: none !important;
+}
+
 @media (max-width: 480px) {
   input[type="number"] {
     appearance: textfield;
@@ -241,31 +322,11 @@ textarea {
     margin: 0;
   }
 }
-
-body[data-tab="proyecto"] {
-  --pg: #e3f3e6;
-  --pg2: #b5dfbf;
-}
-body[data-tab="guardados"] {
-  --pg: #efe8fa;
-  --pg2: #cfbdea;
-}
-body[data-tab="ayuda"] {
-  --pg: var(--cre);
-  --pg2: var(--yel2);
-}
-body[data-modo="sencillo"] .tec {
-  display: none !important;
-}
-body[data-modo="tecnico"] .sen {
-  display: none !important;
-}
-input[aria-invalid="true"] {
-  border-color: #c0392b;
-  background: #fff5f2;
-}
-@media (max-width: 480px) {
-  .wrap {
-    padding-bottom: 32px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

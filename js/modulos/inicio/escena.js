@@ -20,7 +20,7 @@
       for (let y = 120; y < 500; y += 30) z += `M${x - 14} ${y}L${x + 14} ${y + 30}M${x + 14} ${y}L${x - 14} ${y + 30}`;
       let b = '';
       for (let i = 0; i < 11; i++) b += `M${f * (16 + i * 24)} 0L${f * (28 + i * 24)} -20L${f * (40 + i * 24)} 0`;
-      return `<g stroke="#efb95e" stroke-width="5" fill="none"><path d="M${x - 14} 118V500M${x + 14} 118V500${z}"/><g transform="translate(${x} 108)"><path d="M${f * -90} 0H${f * 290}M${f * 20} -20H${f * 280}${b}" stroke-width="4"/><path d="M0 -62L${f * 200} -20M0 -62L${f * -84} 0M0 -62V0" stroke="#5d586b" stroke-width="2.5"/></g></g><rect x="${x - 20}" y="106" width="40" height="34" rx="5" fill="#ffc08e"/><rect x="${x + (f > 0 ? -2 : -14)}" y="112" width="16" height="16" rx="2" fill="#d6f0fb"/><rect x="${x - f * 88 - 18}" y="104" width="36" height="32" rx="4" fill="#8aa3bf"/><path d="M${x + f * 210} 108V${f > 0 ? 232 : 206}" stroke="#5d586b" stroke-width="2.5"/>`;
+      return `<g stroke="#efb95e" stroke-width="5" fill="none"><path d="M${x - 14} 118V500M${x + 14} 118V500${z}"/><g transform="translate(${x} 108)"><path d="M${f * -90} 0H${f * 290}M${f * 20} -20H${f * 280}${b}" stroke-width="4"/><path d="M0 -62L${f * 200} -20M0 -62L${f * -84} 0M0 -62V0" stroke="#5d586b" stroke-width="2.5"/></g></g><rect x="${x - 20}" y="106" width="40" height="34" rx="5" fill="#ecb8a0"/><rect x="${x + (f > 0 ? -2 : -14)}" y="112" width="16" height="16" rx="2" fill="#d6f0fb"/><rect x="${x - f * 88 - 18}" y="104" width="36" height="32" rx="4" fill="#8aa3bf"/><path d="M${x + f * 210} 108V${f > 0 ? 232 : 206}" stroke="#5d586b" stroke-width="2.5"/>`;
     };
   let ob = '';
   for (let i = 0; i < 3; i++) {
@@ -32,7 +32,7 @@
     for (let j = 0; j < 3; j++)
       ob += `<rect x="${1056 + j * 25 - (r % 2 ? 0 : 0)}" y="${489 - r * 11}" width="23.5" height="10" fill="${(r + j) % 3 ? '#c9d5de' : '#b7c6d2'}"/>`;
   const val = x =>
-      `<g transform="translate(${x} 0)"><path d="M18 470V556M132 470V556" stroke="#a7b1bf" stroke-width="8"/><g><rect y="466" width="150" height="26" rx="4" fill="#fff"/><rect y="504" width="150" height="22" rx="4" fill="#fff"/><path d="M8 492 26 466h24L32 492ZM56 492 74 466h24L80 492ZM104 492l18-26h24l-18 26ZM8 526l15-22h24L32 526ZM56 526l15-22h24L80 526ZM104 526l15-22h24l-15 22Z" fill="#f7a07c"/></g><circle cx="18" cy="456" r="11" fill="#ffc08e"/><circle cx="132" cy="456" r="11" fill="#ffc08e"/><circle cx="18" cy="456" r="5" fill="#fff"/><circle cx="132" cy="456" r="5" fill="#fff"/></g>`,
+      `<g transform="translate(${x} 0)"><path d="M18 470V556M132 470V556" stroke="#a7b1bf" stroke-width="8"/><g><rect y="466" width="150" height="26" rx="4" fill="#fff"/><rect y="504" width="150" height="22" rx="4" fill="#fff"/><path d="M8 492 26 466h24L32 492ZM56 492 74 466h24L80 492ZM104 492l18-26h24l-18 26ZM8 526l15-22h24L32 526ZM56 526l15-22h24L80 526ZM104 526l15-22h24l-15 22Z" fill="#f7a07c"/></g><circle cx="18" cy="456" r="11" fill="#ecb8a0"/><circle cx="132" cy="456" r="11" fill="#ecb8a0"/><circle cx="18" cy="456" r="5" fill="#fff"/><circle cx="132" cy="456" r="5" fill="#fff"/></g>`,
     cono = x =>
       `<path d="M${x - 17} 548 ${x - 4} 494h8l13 54Z" fill="#f7a07c"/><path d="M${x - 11.5} 526l3-13h17l3 13Z" fill="#fff"/><rect x="${x - 25}" y="546" width="50" height="9" rx="4" fill="#ef8a63"/>`;
   let bl = '';

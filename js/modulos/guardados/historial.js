@@ -78,7 +78,7 @@ function drawH() {
             .filter(Boolean)
             .join(' · ');
         } catch {}
-        return `<div class="hs"><div><b>${esc(h.n)}</b><span class="h">${fh(h.t)}</span><span class="h">${esc(r)}</span></div><div class="acts"><button data-abrir="${h.id}">Abrir</button><button class="q" data-comp="${h.id}">Comparar</button><button class="x" data-borrar="${h.id}" aria-label="Eliminar ${esc(h.n)}">×</button></div></div>`;
+        return `<div class="hs"><div><b>${esc(h.n)}</b><span class="h">${fh(h.t)}</span><span class="h">${esc(r)}</span></div><div class="acts"><button class="q" data-abrir="${h.id}">Abrir</button><button class="q" data-comp="${h.id}">Comparar</button><button class="x" data-borrar="${h.id}" aria-label="Eliminar ${esc(h.n)}">×</button></div></div>`;
       }).join('')
     : '<p class="mut">Todavía no hay versiones guardadas.</p>';
   const op = [['', 'Proyecto abierto ahora'], ...H.map(h => [h.id, `${h.n} (${fh(h.t)})`])],

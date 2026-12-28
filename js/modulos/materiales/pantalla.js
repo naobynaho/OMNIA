@@ -367,7 +367,7 @@ function wall() {
   s.setAttribute('viewBox', `-34 -4 ${L * 100 + 40} ${h + 34}`);
   s.style.maxHeight = '300px';
   s.setAttribute('aria-label', `Tramo de pared de ${L_(L)}`);
-  s.innerHTML = `<rect width="${L * 100}" height="${h}" fill="#f6efe2"/>${g}<path d="M-10 0V${h}M-14 0h8M-14 ${h}h8M0 ${h + 10}H${L * 100}M0 ${h + 6}v8M${L * 100} ${h + 6}v8" stroke="#566174" stroke-width="1.4" fill="none"/><text x="${L * 50}" y="${h + 27}" text-anchor="middle" font-size="17" fill="#2f3a4c">${L_(L)}${(nv(S.m.L) || 0) > 6 ? ' (tramo de la pared)' : ''}</text><text transform="translate(-17 ${h / 2}) rotate(-90)" text-anchor="middle" font-size="17" fill="#2f3a4c">${L_(H)}</text>`;
+  s.innerHTML = `<rect width="${L * 100}" height="${h}" fill="#f6efe2"/>${g}<path d="M-10 0V${h}M-14 0h8M-14 ${h}h8M0 ${h + 10}H${L * 100}M0 ${h + 6}v8M${L * 100} ${h + 6}v8" stroke="#625e70" stroke-width="1.4" fill="none"/><text x="${L * 50}" y="${h + 27}" text-anchor="middle" font-size="17" fill="#33303d">${L_(L)}${(nv(S.m.L) || 0) > 6 ? ' (tramo de la pared)' : ''}</text><text transform="translate(-17 ${h / 2}) rotate(-90)" text-anchor="middle" font-size="17" fill="#33303d">${L_(H)}</text>`;
 }
 
 /* Valores propuestos en gris dentro de las casillas de Parámetros */

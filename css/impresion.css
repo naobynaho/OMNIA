@@ -27,6 +27,7 @@
     max-width: none;
   }
   .imp #p-resumen .card {
+    border: 0;
     padding: 0;
     margin: 0 !important;
     border-radius: 0;
@@ -34,8 +35,7 @@
   .imp .pan,
   .imp .st,
   .imp .cab .btn,
-  .imp #p-resumen > h1,
-  .imp #p-resumen > p {
+  .imp #p-resumen > .tit {
     display: none !important;
   }
   .imp .solo {
@@ -93,6 +93,7 @@
   }
   #mini,
   .pie,
+  .pie-pagina,
   .barra {
     display: none !important;
   }

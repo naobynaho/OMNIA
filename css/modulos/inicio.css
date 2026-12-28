@@ -30,32 +30,33 @@
 }
 .sign {
   padding: 15px;
-  border-radius: 22px;
-  background: repeating-linear-gradient(-45deg, #5d586b 0 20px, #ffdc82 20px 40px);
+  border-radius: var(--r);
+  background: repeating-linear-gradient(-45deg, var(--carbon) 0 20px, var(--amarillo) 20px 40px);
 }
 .sign > div {
-  background: #ffe9a8;
-  border-radius: 12px;
-  padding: 26px 24px 20px;
+  background: var(--amarillo-claro);
+  border-radius: var(--r-chico);
+  padding: 26px 20px 18px;
   text-align: center;
 }
 .sign h1 {
-  font-family: Fredoka, sans-serif;
-  font-weight: 600;
-  font-size: clamp(42px, 7vw, 68px);
+  font-family: var(--f-logo);
+  font-size: clamp(54px, 7vw, 78px);
+  letter-spacing: 0;
   line-height: 1;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 .sign h1 .by {
   display: block;
   font-size: 0.36em;
   line-height: 1.1;
-  margin-top: 0.3em;
+  margin-top: 0.1em;
 }
 .sign p {
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: clamp(15px, 1.6vw, 17px);
   margin: 0 auto;
-  max-width: 34ch;
+  max-width: 48ch;
+  text-wrap: balance;
 }
 .mods {
   display: grid;
@@ -63,23 +64,26 @@
   gap: 18px;
 }
 .mod {
-  border-radius: 20px;
+  border-radius: var(--r);
   padding: 22px;
   display: flex;
   flex-direction: column;
-  background: var(--a);
+  background: var(--b);
+  border: 1px solid #0001;
   color: inherit;
   text-decoration: none;
 }
 .mod h2 {
-  font-size: 27px;
+  font-size: 20px;
   margin: 0;
 }
 .mod p {
   margin: 10px 0 18px;
 }
+.mod:hover {
+  border-color: var(--edge);
+}
 .mod .btn {
-  background: var(--b);
   margin-top: auto;
   align-self: flex-start;
 }
@@ -117,7 +121,8 @@
 }
 .fic {
   background: #fff;
-  border-radius: 20px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r);
   padding: clamp(18px, 2.4vw, 28px);
   margin-bottom: 22px;
   display: grid;
@@ -137,18 +142,18 @@
   margin: 12px 0 0;
 }
 .fic dl > div {
-  background: #eef8f0;
-  border-radius: 12px;
+  background: var(--suave);
+  border-radius: var(--r-chico);
   padding: 10px 14px;
 }
 .fic dt {
-  font-size: 16px;
+  font-size: 14px;
   color: var(--mut);
 }
 .fic dd {
   margin: 0;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 17px;
   overflow-wrap: anywhere;
 }
 .fic .acts {
@@ -167,17 +172,25 @@
   text-align: left;
   background: #fff;
   padding: 14px 18px;
-  border-radius: 16px;
+  border-radius: var(--r);
   gap: 2px;
   line-height: 1.25;
-  box-shadow: inset 0 0 0 2px var(--b);
+  border: 1px solid var(--linea);
+}
+.qk button::before {
+  content: "";
+  width: 28px;
+  height: 8px;
+  margin-bottom: 6px;
+  border-radius: 4px;
+  background: var(--b);
 }
 .qk button:hover {
-  background: var(--b);
+  background: var(--suave);
 }
 .qk small {
   font-weight: 400;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--mut);
 }
 .qk button:hover small {
@@ -191,7 +204,8 @@
 }
 .dosm > div {
   background: #fff;
-  border-radius: 18px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r);
   padding: 20px 22px;
 }
 .dosm ul {

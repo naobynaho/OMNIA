@@ -1,0 +1,81 @@
+/*
+  FRANJAS DE SEÑALIZACIÓN
+  El detalle industrial de OMNIA. Todas las franjas de la página salen de aquí.
+  Se usan solo en: encabezado, portada, separadores pequeños, tarjeta de
+  resultado principal, advertencias y pie de página. Si se agregan más, pierden
+  fuerza.
+*/
+
+:root {
+  --franja: repeating-linear-gradient(-55deg, var(--carbon) 0 12px, var(--amarillo) 12px 24px);
+  --franja-fina: repeating-linear-gradient(-55deg, var(--carbon) 0 6px, var(--amarillo) 6px 12px);
+}
+
+/* Banda completa: debajo del encabezado y de la portada, y encima del pie */
+.haz {
+  height: 10px;
+  background: var(--franja);
+}
+.hero + .haz,
+.haz.gruesa {
+  height: 20px;
+  background: repeating-linear-gradient(-55deg, var(--carbon) 0 16px, var(--amarillo) 16px 32px);
+}
+/* En Inicio la portada ya lleva la suya */
+body[data-tab="inicio"] .haz.enc {
+  display: none;
+}
+
+/* Separador pequeño debajo de un título de sección */
+.sep::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--franja-fina);
+}
+
+/* Borde superior de la tarjeta con el resultado principal */
+.franja {
+  position: relative;
+  overflow: hidden;
+}
+.franja::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: var(--franja-fina);
+}
+
+/* Advertencias: franja vertical a la izquierda */
+.aviso,
+.avs li,
+.expl .an,
+.alc > div + div {
+  position: relative;
+  overflow: hidden;
+  background: var(--amarillo-claro);
+  border-radius: var(--r-chico);
+  padding: 12px 16px 12px 26px;
+}
+.aviso::before,
+.avs li::before,
+.expl .an::before,
+.alc > div + div::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: var(--franja-fina);
+}
+/* Recuadro informativo: no es una advertencia, no lleva franja */
+.aviso.dato {
+  background: var(--pg);
+  padding-left: 16px;
+}
+.aviso.dato::before {
+  display: none;
+}

@@ -15,8 +15,8 @@
   grid-template-columns: 64px minmax(0, 1fr) 44px;
   gap: 6px 14px;
   align-items: center;
-  background: #fff6ee;
-  border-radius: 14px;
+  background: var(--suave);
+  border-radius: var(--r-chico);
   padding: 12px 8px 12px 14px;
   margin-bottom: 10px;
 }
@@ -38,7 +38,7 @@
 .el .v {
   grid-column: 1/-1;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
 }
 .el.s3 .f {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
@@ -56,23 +56,21 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2px 12px;
   padding: 11px 0;
-  border-top: 1px solid #0002;
+  border-top: 1px solid var(--linea);
   align-items: center;
 }
 .buy b {
-  font-size: 18px;
+  font-size: 16px;
 }
 .buy .q2 {
-  font:
-    600 20px "Naho Letra",
-    sans-serif;
+  font: 600 16px var(--f-texto);
   text-align: right;
 }
 .buy .pr {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
+  font-size: 14px;
 }
 .buy .pr input {
   width: 104px;
@@ -92,7 +90,7 @@
   width: 19px;
   height: 24px;
   border-radius: 4px;
-  background: linear-gradient(#ffc08e 0 30%, #ffe3cb 30% 72%, #ffc08e 72%);
+  background: linear-gradient(var(--terracota) 0 30%, var(--terracota-claro) 30% 72%, var(--terracota) 72%);
 }
 #wall {
   display: block;
@@ -133,7 +131,7 @@
     padding: 12px 6px 12px 10px;
   }
   .el .f label {
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.2;
     min-height: 40px;
   }
@@ -154,16 +152,16 @@
   }
   .el select,
   .el input {
-    font-size: 17px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 374px) {
   .el .f label {
-    font-size: 14px;
+    font-size: 13px;
   }
   .el select {
-    font-size: 16px;
+    font-size: 14px;
     padding-left: 6px;
     padding-right: 0;
   }
@@ -177,7 +175,7 @@
 }
 .res3 > div {
   background: var(--pg);
-  border-radius: 14px;
+  border-radius: var(--r-chico);
   padding: 12px 16px;
 }
 .res3 > div:first-child {
@@ -189,7 +187,7 @@
 }
 .res3 > div:first-child .num {
   font-size: clamp(40px, 6vw, 60px);
-  color: var(--hit);
+  color: var(--ink);
 }
 .rev {
   list-style: none;
@@ -201,28 +199,28 @@
   grid-template-columns: 104px minmax(0, 1fr);
   gap: 4px 14px;
   padding: 10px 0;
-  border-top: 1px solid #0002;
+  border-top: 1px solid var(--linea);
 }
 .rev i {
   font-style: normal;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
   border-radius: 8px;
   text-align: center;
   padding: 2px 6px;
   align-self: start;
-  background: #d7efdd;
+  background: var(--verde-claro);
 }
 .rev .no i {
-  background: #ffd0bd;
+  background: var(--rojo-claro);
 }
 .rev .sd i {
-  background: #e9ebef;
+  background: var(--carbon-claro);
 }
 .rev small {
   display: block;
   color: var(--mut);
-  font-size: 16px;
+  font-size: 14px;
 }
 .ex {
   display: grid;
@@ -242,7 +240,7 @@
 }
 .el .tx {
   grid-column: 1/-1;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--mut);
 }
 @media (max-width: 760px) {
@@ -262,4 +260,8 @@
   .ex > :first-child {
     grid-column: 1/-1;
   }
+}
+/* Si queda un solo resultado en la última fila, ocupa todo el ancho */
+.res3 > div:last-child:nth-child(even) {
+  grid-column: 1/-1;
 }

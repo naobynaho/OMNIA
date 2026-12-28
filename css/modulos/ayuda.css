@@ -4,7 +4,7 @@
 
 .src {
   padding: 14px 0;
-  border-top: 1px solid #0002;
+  border-top: 1px solid var(--linea);
   display: grid;
   grid-template-columns: minmax(0, 15em) minmax(0, 10em) minmax(0, 1fr);
   gap: 4px 20px;
@@ -23,9 +23,9 @@
 
 .gls dt {
   font-weight: 700;
-  font-size: 19px;
+  font-size: 17px;
   padding-top: 12px;
-  border-top: 1px solid #0002;
+  border-top: 1px solid var(--linea);
 }
 .gls dd {
   margin: 2px 0 12px;

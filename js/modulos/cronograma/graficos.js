@@ -20,9 +20,9 @@ function gantt(R, id = 'gan', kid = 'gK') {
     `<div class="gr axr"><span></span><div class="ax"><div>${Array.from({ length: Math.floor(D / st + E) + 1 }, (_, i) => `<span style="left:${pc(i * st)}%">${x1(i * st)}</span>`).join('')}</div></div></div>`;
   $(kid).innerHTML =
     [
-      ['#ffb394', 'Crítica'],
+      ['#ecb8a0', 'Crítica'],
       ...(g !== 'l' ? [['#aecbf3', 'Inicio y terminación cercanos']] : []),
-      ...(g !== 'c' ? [['#cfbdea', 'Inicio y terminación lejanos']] : []),
+      ...(g !== 'c' ? [['#c9c0de', 'Inicio y terminación lejanos']] : []),
     ]
       .map(k => `<span><i style="background:${k[0]}"></i>${k[1]}</span>`)
       .join('') + `<span>Escala en ${u1()[1]}${lab()}</span>`;
@@ -169,7 +169,7 @@ function ejeY(mx, Y, W, x0) {
   const s = paso(mx, 4);
   let o = '';
   for (let v = 0; v <= mx * 1.0001; v += s)
-    o += `<path d="M${x0} ${Y(v)}H${W - 8}" stroke="#dde5f0"/><text x="${x0 - 8}" y="${Y(v) + 5}" text-anchor="end">${kM(v)}</text>`;
+    o += `<path d="M${x0} ${Y(v)}H${W - 8}" stroke="#e1dfe7"/><text x="${x0 - 8}" y="${Y(v) + 5}" text-anchor="end">${kM(v)}</text>`;
   return o;
 }
 
@@ -188,7 +188,7 @@ function barras(L, t, pk, id = 'cbar') {
     mx = Math.max(...t);
   if (!W) return;
   if (!mx) {
-    v.innerHTML = '<text x="0" y="24" font-size="17" fill="#566174">Ingrese los costos para ver el gráfico.</text>';
+    v.innerHTML = '<text x="0" y="24" font-size="17" fill="#625e70">Ingrese los costos para ver el gráfico.</text>';
     v.removeAttribute('viewBox');
     return;
   }
@@ -197,7 +197,7 @@ function barras(L, t, pk, id = 'cbar') {
     b = Math.min(90, w * 0.78);
   v.setAttribute('viewBox', `0 0 ${W} ${H}`);
   v.setAttribute('aria-label', 'Gasto por período');
-  v.innerHTML = `<g font-size="15" fill="#2f3a4c">${ejeY(mx, Y, W, x0)}${t.map((y, i) => `<rect x="${(x0 + w * i + (w - b) / 2).toFixed(1)}" y="${Y(y).toFixed(1)}" width="${b.toFixed(1)}" height="${(H - 28 - Y(y)).toFixed(1)}" rx="${Math.min(5, b / 4)}" fill="${pk.includes(i) ? '#ffc861' : '#aecbf3'}"><title>${L[i].t}: ${M(y)}</title></rect>`).join('')}${ejeX(L, i => x0 + w * (i + 0.5), W - x0, H - 8)}</g>`;
+  v.innerHTML = `<g font-size="15" fill="#33303d">${ejeY(mx, Y, W, x0)}${t.map((y, i) => `<rect x="${(x0 + w * i + (w - b) / 2).toFixed(1)}" y="${Y(y).toFixed(1)}" width="${b.toFixed(1)}" height="${(H - 28 - Y(y)).toFixed(1)}" rx="${Math.min(5, b / 4)}" fill="${pk.includes(i) ? '#ffdc82' : '#aecbf3'}"><title>${L[i].t}: ${M(y)}</title></rect>`).join('')}${ejeX(L, i => x0 + w * (i + 0.5), W - x0, H - 8)}</g>`;
 }
 
 /* Curva S con tiempos cercanos y lejanos */
@@ -216,7 +216,7 @@ function curva(L, a, l, T0, id = 'ccur') {
     pt = s => [0, ...s].map((y, i) => `${(x0 + w * i).toFixed(1)} ${Y(y).toFixed(1)}`);
   v.setAttribute('viewBox', `0 0 ${W} ${H}`);
   v.setAttribute('aria-label', 'Gasto acumulado con tiempos cercanos y lejanos');
-  v.innerHTML = `<g font-size="15" fill="#2f3a4c">${ejeY(T0, Y, W, x0)}<path d="M${pt(a).join('L')}L${pt(l).reverse().join('L')}Z" fill="#e8eefa"/><path d="M${pt(l).join('L')}" fill="none" stroke="#a78bd0" stroke-width="3" stroke-linejoin="round"/><path d="M${pt(a).join('L')}" fill="none" stroke="#5f8fd0" stroke-width="3" stroke-linejoin="round"/>${ejeX(L, i => x0 + w * (i + 0.5), W - x0, H - 8)}<path d="M${x0} 12h22" stroke="#5f8fd0" stroke-width="3"/><text x="${x0 + 28}" y="17">Cercanos</text><path d="M${x0 + 112} 12h22" stroke="#a78bd0" stroke-width="3"/><text x="${x0 + 140}" y="17">Lejanos</text></g>`;
+  v.innerHTML = `<g font-size="15" fill="#33303d">${ejeY(T0, Y, W, x0)}<path d="M${pt(a).join('L')}L${pt(l).reverse().join('L')}Z" fill="#ecebf2"/><path d="M${pt(l).join('L')}" fill="none" stroke="#9183b5" stroke-width="3" stroke-linejoin="round"/><path d="M${pt(a).join('L')}" fill="none" stroke="#5f8fd0" stroke-width="3" stroke-linejoin="round"/>${ejeX(L, i => x0 + w * (i + 0.5), W - x0, H - 8)}<path d="M${x0} 12h22" stroke="#5f8fd0" stroke-width="3"/><text x="${x0 + 28}" y="17">Cercanos</text><path d="M${x0 + 112} 12h22" stroke="#9183b5" stroke-width="3"/><text x="${x0 + 140}" y="17">Lejanos</text></g>`;
 }
 
 /* Red de actividades: capas por profundidad y nodos ficticios para que ninguna flecha cruce una caja */
@@ -311,7 +311,7 @@ function red(R) {
         if (i < e.pt.length - 1) d += `H${x + W}`;
       }
     });
-    return `<path d="${d}" fill="none" stroke="${e.k ? '#d0633a' : '#8aa3bf'}" stroke-width="${e.k ? 3 : 1.8}" marker-end="url(#${e.k ? 'mk' : 'mn'})"/>`;
+    return `<path d="${d}" fill="none" stroke="${e.k ? '#b9684a' : '#8a93a8'}" stroke-width="${e.k ? 3 : 1.8}" marker-end="url(#${e.k ? 'mk' : 'mn'})"/>`;
   };
   const mk = (i, c) =>
     `<marker id="${i}" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8Z" fill="${c}"/></marker>`;
@@ -321,17 +321,17 @@ function red(R) {
     if (!n.x)
       return n.id[0] === '_'
         ? ''
-        : `<rect x="${x}" y="${y - 22}" width="56" height="44" rx="22" fill="#fff" stroke="#8aa3bf" stroke-width="1.6"/><text x="${x + 28}" y="${y + 5}" text-anchor="middle" font-size="16" font-weight="600">${n.id === 'ini' ? 'Inicio' : 'Fin'}</text>`;
+        : `<rect x="${x}" y="${y - 22}" width="56" height="44" rx="22" fill="#fff" stroke="#8a93a8" stroke-width="1.6"/><text x="${x + 28}" y="${y + 5}" text-anchor="middle" font-size="16" font-weight="600">${n.id === 'ini' ? 'Inicio' : 'Fin'}</text>`;
     const a = n.x,
-      c = a.k ? '#d0633a' : '#7f9cbf',
+      c = a.k ? '#b9684a' : '#8a93a8',
       l = wrap(a.n),
       t = (px, py, s, b) =>
         `<text x="${x + px}" y="${y + py}" text-anchor="middle" font-size="15" font-weight="${b ? 700 : 400}">${s}</text>`,
       z = W / 3;
-    return `<rect x="${x}" y="${y - 50}" width="${W}" height="100" rx="12" fill="${a.k ? '#ffc3a8' : '#d5e6fb'}"/><path d="M${x} ${y - 26}H${x + W}V${y + 26}H${x}Z" fill="#fff"/><rect x="${x}" y="${y - 50}" width="${W}" height="100" rx="12" fill="none" stroke="${c}" stroke-width="${a.k ? 2.6 : 1.5}"/>${t(z / 2, -33, x1(a.IC))}${t(z * 1.5, -33, x1(a.d), 1)}${t(z * 2.5, -33, x1(a.TC))}${t(z / 2, 43, x1(a.IL))}${t(z * 1.5, 43, a.k ? '0' : x1(a.H), 1)}${t(z * 2.5, 43, x1(a.TL))}<text x="${x + W / 2}" y="${y - (l.length > 1 ? 10 : 4)}" text-anchor="middle" font-size="17" font-weight="700">${a.c}</text>${l.map((s, i) => `<text x="${x + W / 2}" y="${y + (l.length > 1 ? 6 : 14) + i * 14}" text-anchor="middle" font-size="15">${esc(s)}</text>`).join('')}`;
+    return `<rect x="${x}" y="${y - 50}" width="${W}" height="100" rx="12" fill="${a.k ? '#f4cbb8' : '#d7e6fb'}"/><path d="M${x} ${y - 26}H${x + W}V${y + 26}H${x}Z" fill="#fff"/><rect x="${x}" y="${y - 50}" width="${W}" height="100" rx="12" fill="none" stroke="${c}" stroke-width="${a.k ? 2.6 : 1.5}"/>${t(z / 2, -33, x1(a.IC))}${t(z * 1.5, -33, x1(a.d), 1)}${t(z * 2.5, -33, x1(a.TC))}${t(z / 2, 43, x1(a.IL))}${t(z * 1.5, 43, a.k ? '0' : x1(a.H), 1)}${t(z * 2.5, 43, x1(a.TL))}<text x="${x + W / 2}" y="${y - (l.length > 1 ? 10 : 4)}" text-anchor="middle" font-size="17" font-weight="700">${a.c}</text>${l.map((s, i) => `<text x="${x + W / 2}" y="${y + (l.length > 1 ? 6 : 14) + i * 14}" text-anchor="middle" font-size="15">${esc(s)}</text>`).join('')}`;
   };
   $('net').innerHTML =
-    `<svg width="${tw}" height="${th.toFixed(0)}" viewBox="0 0 ${tw} ${th.toFixed(0)}" fill="#2f3a4c"><defs>${mk('mk', '#d0633a')}${mk('mn', '#8aa3bf')}</defs>${ed
+    `<svg width="${tw}" height="${th.toFixed(0)}" viewBox="0 0 ${tw} ${th.toFixed(0)}" fill="#33303d"><defs>${mk('mk', '#b9684a')}${mk('mn', '#8a93a8')}</defs>${ed
       .sort((a, b) => a.k - b.k)
       .map(line)
       .join('')}${ys.map(box).join('')}</svg>`;
