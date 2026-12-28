@@ -1,0 +1,105 @@
+/*
+  IMPRESIÓN
+  Solo se aplica al imprimir. Debe cargarse al final.
+*/
+
+@media print {
+  @page {
+    margin: 13mm;
+  }
+  body {
+    background: #fff !important;
+    display: block;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .top,
+  .haz,
+  #toast,
+  .pg .acts {
+    display: none !important;
+  }
+  .imp main {
+    zoom: 0.72;
+  }
+  .imp .wrap {
+    padding: 0;
+    max-width: none;
+  }
+  .imp #p-resumen .card {
+    padding: 0;
+    margin: 0 !important;
+    border-radius: 0;
+  }
+  .imp .pan,
+  .imp .st,
+  .imp .cab .btn,
+  .imp #p-resumen > h1,
+  .imp #p-resumen > p {
+    display: none !important;
+  }
+  .imp .solo {
+    display: block;
+  }
+  .solo h1 {
+    margin: 6px 0;
+  }
+  .solo .brand {
+    padding: 0;
+  }
+  .solo .fi {
+    max-width: none;
+    margin-bottom: 22px;
+  }
+  .imp #p-resumen [data-sp] + [data-sp] {
+    break-before: page;
+    padding-top: 6px;
+  }
+  .imp .scroll {
+    overflow: visible;
+  }
+  .imp #z-red svg {
+    min-width: 0;
+  }
+  .imp .blo {
+    margin-top: 0;
+    padding-top: 18px;
+  }
+  .imp svg.ch {
+    height: auto;
+    max-height: 200px;
+  }
+  .imp .gr {
+    padding: 0;
+    gap: 0 14px;
+  }
+  .imp .gr small {
+    line-height: 1.15;
+  }
+  .imp .tk:not(.dos) {
+    height: 32px;
+  }
+  .imp h2,
+  .imp h3 {
+    break-after: avoid;
+  }
+  .imp tr,
+  .imp .kp > div,
+  .imp .fi > div,
+  .imp .gr,
+  .imp svg,
+  .imp .gra {
+    break-inside: avoid;
+  }
+  #mini,
+  .pie,
+  .barra {
+    display: none !important;
+  }
+  .como > div {
+    padding: 0;
+  }
+  .expl + button {
+    display: none !important;
+  }
+}

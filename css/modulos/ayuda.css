@@ -1,0 +1,33 @@
+/*
+  AYUDA
+*/
+
+.src {
+  padding: 14px 0;
+  border-top: 1px solid #0002;
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 10em) minmax(0, 1fr);
+  gap: 4px 20px;
+}
+.src:first-child {
+  border: 0;
+}
+.src b {
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .src {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gls dt {
+  font-weight: 700;
+  font-size: 19px;
+  padding-top: 12px;
+  border-top: 1px solid #0002;
+}
+.gls dd {
+  margin: 2px 0 12px;
+  max-width: 72ch;
+}

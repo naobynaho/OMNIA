@@ -1,0 +1,265 @@
+/*
+  MATERIALES
+  Incluye la revisión con la norma, que también se muestra en el resumen.
+*/
+
+.mat {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+.el {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 44px;
+  gap: 6px 14px;
+  align-items: center;
+  background: #fff6ee;
+  border-radius: 14px;
+  padding: 12px 8px 12px 14px;
+  margin-bottom: 10px;
+}
+.el > svg {
+  width: 64px;
+  height: 60px;
+}
+.el .f {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  grid-column: 1/-1;
+}
+.el .h {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.el .v {
+  grid-column: 1/-1;
+  font-weight: 600;
+  font-size: 16px;
+}
+.el.s3 .f {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
+  align-items: end;
+}
+.el.s3 {
+  display: block;
+  padding-right: 14px;
+}
+.el.s3 .v {
+  margin-top: 6px;
+}
+.buy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 11px 0;
+  border-top: 1px solid #0002;
+  align-items: center;
+}
+.buy b {
+  font-size: 18px;
+}
+.buy .q2 {
+  font:
+    600 20px "Naho Letra",
+    sans-serif;
+  text-align: right;
+}
+.buy .pr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.buy .pr input {
+  width: 104px;
+  height: 44px;
+}
+.buy .sb {
+  text-align: right;
+  font-weight: 600;
+}
+#bags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0 0 6px;
+}
+#bags i {
+  width: 19px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(#ffc08e 0 30%, #ffe3cb 30% 72%, #ffc08e 72%);
+}
+#wall {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+@media (max-width: 860px) {
+  .mat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .el .f {
+    gap: 6px;
+  }
+  .el input {
+    padding: 4px 6px;
+  }
+  .el {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .el > svg {
+    display: none;
+  }
+  .el .h {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .el .f label {
+    min-height: 42px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .el.s3 .f label {
+    min-height: 0;
+  }
+  .el {
+    padding: 12px 6px 12px 10px;
+  }
+  .el .f label {
+    font-size: 15px;
+    line-height: 1.2;
+    min-height: 40px;
+  }
+  .el .h {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .el select {
+    padding-left: 8px;
+    padding-right: 2px;
+  }
+  .el.s3 .f {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.95fr) minmax(0, 1.05fr) 40px;
+    gap: 5px;
+  }
+  [aria-label="Tipo de costo"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .el select,
+  .el input {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 374px) {
+  .el .f label {
+    font-size: 14px;
+  }
+  .el select {
+    font-size: 16px;
+    padding-left: 6px;
+    padding-right: 0;
+  }
+}
+
+.res3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.res3 > div {
+  background: var(--pg);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.res3 > div:first-child {
+  grid-column: 1/-1;
+}
+.res3 .num {
+  font-size: clamp(26px, 3.4vw, 36px);
+  overflow-wrap: anywhere;
+}
+.res3 > div:first-child .num {
+  font-size: clamp(40px, 6vw, 60px);
+  color: var(--hit);
+}
+.rev {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rev li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 10px 0;
+  border-top: 1px solid #0002;
+}
+.rev i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 8px;
+  text-align: center;
+  padding: 2px 6px;
+  align-self: start;
+  background: #d7efdd;
+}
+.rev .no i {
+  background: #ffd0bd;
+}
+.rev .sd i {
+  background: #e9ebef;
+}
+.rev small {
+  display: block;
+  color: var(--mut);
+  font-size: 16px;
+}
+.ex {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) 44px;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+.ex label {
+  font-weight: 400;
+}
+.el .f {
+  align-items: start;
+}
+.el .f label {
+  white-space: normal;
+}
+.el .tx {
+  grid-column: 1/-1;
+  font-size: 16px;
+  color: var(--mut);
+}
+@media (max-width: 760px) {
+  .rev li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rev i {
+    justify-self: start;
+    padding: 2px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ex {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 44px;
+  }
+  .ex > :first-child {
+    grid-column: 1/-1;
+  }
+}

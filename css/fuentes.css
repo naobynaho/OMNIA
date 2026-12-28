@@ -1,0 +1,26 @@
+/*
+  TIPOGRAFÍAS
+  Los archivos de letra están en assets/fuentes.
+*/
+
+/* Fredoka (licencia OFL), solo las letras del nombre */
+@font-face {
+  font-family: Fredoka;
+  font-weight: 600;
+  font-display: block;
+  src: url("../assets/fuentes/fredoka-600.woff2");
+}
+
+/* Letra manuscrita de Naho, digitalizada, con tildes y signos agregados */
+@font-face {
+  font-family: "Naho Letra";
+  font-weight: 400;
+  font-display: block;
+  src: url("../assets/fuentes/naho-letra-400.woff2");
+}
+@font-face {
+  font-family: "Naho Letra";
+  font-weight: 600 700;
+  font-display: block;
+  src: url("../assets/fuentes/naho-letra-600-700.woff2");
+}

@@ -1,0 +1,60 @@
+/*
+  RESUMEN
+*/
+
+.pro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr);
+  gap: 12px;
+}
+.cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+.cab h2 {
+  margin: 0;
+}
+.cab .btn {
+  margin-left: auto;
+}
+.ej {
+  background: #fff0b8;
+  border-radius: 9px;
+  padding: 3px 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.du {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 34px;
+  align-items: start;
+}
+.du + *,
+.blo {
+  margin-top: 24px;
+}
+#z-red svg {
+  width: 100%;
+  height: auto;
+  min-width: 760px;
+  max-width: 1300px;
+}
+.solo {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pro,
+  .du {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  #p-resumen .g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
