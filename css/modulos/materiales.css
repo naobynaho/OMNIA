@@ -63,7 +63,7 @@
   font-size: 16px;
 }
 .buy .q2 {
-  font: 600 16px var(--f-texto);
+  font: 600 16px var(--f-numero);
   text-align: right;
 }
 .buy .pr {

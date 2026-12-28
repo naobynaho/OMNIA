@@ -39,8 +39,9 @@
 
   /* Letras */
   --f-logo: "Naho Letra", "Segoe Print", cursive;
-  --f-titulo: Montserrat, "Segoe UI", Arial, sans-serif;
-  --f-texto: Inter, "Segoe UI", Arial, sans-serif;
+  --f-titulo: "Naho Letra", "Segoe Print", cursive;
+  --f-texto: "Naho Letra", "Segoe Print", cursive;
+  --f-numero: Inter, "Segoe UI", Arial, sans-serif;
 
   /* Color de la página abierta: --pg (fondo) y --pg2 (detalle) */
   --pg: var(--celeste-claro);
@@ -98,7 +99,6 @@ h3 {
 }
 h1 {
   font-size: clamp(28px, 3.6vw, 38px);
-  letter-spacing: -0.015em;
   margin: 0 0 6px;
 }
 h2 {
@@ -114,6 +114,7 @@ h4 {
 }
 /* Números de los resultados */
 .num {
+  font-family: var(--f-numero);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -154,7 +155,7 @@ input[type="date"],
 select {
   width: 100%;
   height: 44px;
-  font: 500 16px var(--f-texto);
+  font: 500 16px var(--f-numero);
   font-variant-numeric: tabular-nums;
   padding: 4px 12px;
   border: 1px solid var(--edge);
@@ -169,7 +170,7 @@ textarea {
   display: block;
   width: 100%;
   min-height: 112px;
-  font: 400 16px/1.45 var(--f-texto);
+  font: 400 16px/1.45 var(--f-numero);
   padding: 12px 14px;
   border: 2px dashed var(--edge);
   border-radius: var(--r-chico);
@@ -280,6 +281,7 @@ button.x[data-borrar]:hover {
 table {
   border-collapse: collapse;
   width: 100%;
+  font-family: var(--f-numero);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
@@ -329,4 +331,19 @@ body[data-modo="tecnico"] .sen {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Números, fórmulas y gráficos en letra de imprenta ---------- */
+.fo,
+.pasos b,
+.fi dd,
+.fic dd,
+.sum .rc,
+.row span:nth-child(n + 3),
+.pz span,
+#ps,
+.tk,
+.ax,
+svg text {
+  font-family: var(--f-numero);
 }

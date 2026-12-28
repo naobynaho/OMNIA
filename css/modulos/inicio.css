@@ -41,7 +41,7 @@
 }
 .sign h1 {
   font-family: var(--f-logo);
-  font-size: clamp(54px, 7vw, 78px);
+  font-size: clamp(47px, 6vw, 67px);
   letter-spacing: 0;
   line-height: 1;
   margin: 0 0 8px;

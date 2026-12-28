@@ -1,32 +1,27 @@
 /*
   TIPOGRAFÍAS
   Los archivos de letra están en assets/fuentes. Dónde se usa cada una se
-  decide en css/base.css, con --f-logo, --f-titulo y --f-texto.
+  decide en css/base.css, con --f-logo, --f-titulo, --f-texto y --f-numero.
 */
 
-/* Letra manuscrita de Naho: solo para el logotipo */
+/* Letra manuscrita de Naho: logotipo, títulos, menú, botones y textos.
+   size-adjust la agranda un poco, porque sus letras son más pequeñas */
 @font-face {
   font-family: "Naho Letra";
+  size-adjust: 116%;
   font-weight: 400;
   font-display: block;
   src: url("../assets/fuentes/naho-letra-400.woff2");
 }
 @font-face {
   font-family: "Naho Letra";
+  size-adjust: 116%;
   font-weight: 600 700;
   font-display: block;
   src: url("../assets/fuentes/naho-letra-600-700.woff2");
 }
 
-/* Montserrat: títulos y navegación */
-@font-face {
-  font-family: Montserrat;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../assets/fuentes/montserrat.woff2");
-}
-
-/* Inter: textos, botones, casillas, números, tablas y fórmulas */
+/* Inter: números, casillas, tablas y fórmulas */
 @font-face {
   font-family: Inter;
   font-weight: 100 900;
